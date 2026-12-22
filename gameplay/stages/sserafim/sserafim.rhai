@@ -240,19 +240,19 @@ fn step_tween(tw, dt_s) {
 
 fn sync_hsbc_all(state) {
     for t in char_targets() {
-        shader_vec(t, "vec0", state.hue, state.sat, state.bright, state.contrast);
+        set_shader_vec(t, "vec0", state.hue, state.sat, state.bright, state.contrast);
     }
     for t in prop_targets() {
-        shader_vec(t, "vec0", state.hue, state.sat, state.bright, state.contrast);
+        set_shader_vec(t, "vec0", state.hue, state.sat, state.bright, state.contrast);
     }
 }
 
 fn sync_params_all(state) {
     for t in char_targets() {
-        shader_vec(t, "vec1", state.darken_amount, state.pulse_strength, state.truck_strength, 1.0);
+        set_shader_vec(t, "vec1", state.darken_amount, state.pulse_strength, state.truck_strength, 1.0);
     }
     for t in prop_targets() {
-        shader_vec(t, "vec1", state.darken_amount, state.pulse_strength, state.truck_strength, 0.0);
+        set_shader_vec(t, "vec1", state.darken_amount, state.pulse_strength, state.truck_strength, 0.0);
     }
 }
 
@@ -261,10 +261,10 @@ fn sync_light_all(state) {
     let g = state.light_color[1];
     let b = state.light_color[2];
     for t in char_targets() {
-        shader_vec(t, "vec2", r, g, b, 0.0);
+        set_shader_vec(t, "vec2", r, g, b, 0.0);
     }
     for t in prop_targets() {
-        shader_vec(t, "vec2", r, g, b, 0.0);
+        set_shader_vec(t, "vec2", r, g, b, 0.0);
     }
 }
 
@@ -272,15 +272,15 @@ fn attach_sserafim_shaders(state) {
     let sh = sserafim_shader();
     for t in char_targets() {
         set_shader(t, sh);
-        shader_vec(t, "vec0", state.hue, state.sat, state.bright, state.contrast);
-        shader_vec(t, "vec1", state.darken_amount, state.pulse_strength, state.truck_strength, 1.0);
-        shader_vec(t, "vec2", state.light_color[0], state.light_color[1], state.light_color[2], 0.0);
+        set_shader_vec(t, "vec0", state.hue, state.sat, state.bright, state.contrast);
+        set_shader_vec(t, "vec1", state.darken_amount, state.pulse_strength, state.truck_strength, 1.0);
+        set_shader_vec(t, "vec2", state.light_color[0], state.light_color[1], state.light_color[2], 0.0);
     }
     for t in prop_targets() {
         set_shader(t, sh);
-        shader_vec(t, "vec0", state.hue, state.sat, state.bright, state.contrast);
-        shader_vec(t, "vec1", state.darken_amount, state.pulse_strength, state.truck_strength, 0.0);
-        shader_vec(t, "vec2", state.light_color[0], state.light_color[1], state.light_color[2], 0.0);
+        set_shader_vec(t, "vec0", state.hue, state.sat, state.bright, state.contrast);
+        set_shader_vec(t, "vec1", state.darken_amount, state.pulse_strength, state.truck_strength, 0.0);
+        set_shader_vec(t, "vec2", state.light_color[0], state.light_color[1], state.light_color[2], 0.0);
     }
 }
 

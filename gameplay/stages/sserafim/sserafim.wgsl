@@ -2,7 +2,7 @@
 // Loaded via `Shader::from_wgsl` as a `MaterialExtension2d` fragment override on
 // `ExtendedMaterial2d<SpriteMeshMaterial, FunkinSpriteMaterial>`.
 //
-// Uniform mapping (via `shader_vec` / `shader_val`):
+// Uniform mapping (via `set_shader_vec` / `set_shader_val`):
 //   fx.custom_0 (`vec0` / u0..u3): (hue_deg, saturation, brightness, contrast)
 //   fx.custom_1 (`vec1` / u4..u7): (darken_amount, pulse_strength, truck_strength, is_char)
 //   fx.custom_2 (`vec2` / u8..u10): (light_r, light_g, light_b, reserved)

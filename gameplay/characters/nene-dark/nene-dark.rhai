@@ -111,8 +111,8 @@ fn on_create() {
         );
         viz_mod::spawn_viz(ab[0], ab[1], ab[2], false);
         set_shader("abot_body", "texture_swap");
-        shader_tex("abot_body", "gameplay/characters/nene/abot-system/spritemap1.png");
-        shader_val("abot_body", "amount", 0.0);
+        set_shader_tex("abot_body", "gameplay/characters/nene/abot-system/spritemap1.png");
+        set_shader_val("abot_body", "amount", 0.0);
         prop_tint("abot_eye_whites", "#FF6F96CE");
         prop_tint("abot_stereo_bg", "#FF616785");
         let i = 1;
@@ -191,7 +191,7 @@ fn hex_byte(n) {
 }
 
 fn sync_abot_darkness(a) {
-    shader_val("abot_body", "amount", 1.0 - a);
+    set_shader_val("abot_body", "amount", 1.0 - a);
     let r = lerp_channel(255.0, 111.0, a);
     let g = lerp_channel(255.0, 150.0, a);
     let b = lerp_channel(255.0, 206.0, a);
