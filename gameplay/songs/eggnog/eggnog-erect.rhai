@@ -146,7 +146,31 @@ fn eggnog_do_skip_end() {
     end_song();
 }
 
+fn on_opp_hit(ev) {
+    if ev.canceled { return; }
+    import "gameplay/erect_health" as eh;
+    eh::apply_opp_drain();
+}
+
+fn on_hit(ev) {
+    if ev.canceled { return; }
+    import "gameplay/erect_health" as eh;
+    eh::apply_hit_recovery(ev.health_change);
+}
+
 fn on_update() {
+    if !paused() && !in_cutscene() && hp() < 2.0 {
+        let holds = 0.0;
+        for n in notes() {
+            if n.is_player && n.holding {
+                holds += 1.0;
+            }
+        }
+        if holds > 0.0 {
+            import "gameplay/erect_health" as eh;
+            eh::apply_hold_recovery(holds);
+        }
+    }
     if !in_cutscene() || this.cutscene_skipped { return; }
     if ctrl_hit("ACCEPT") || key_hit("Enter") || key_hit("Space") {
         if !this.can_skip {
